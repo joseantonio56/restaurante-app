@@ -1,0 +1,21 @@
+.mesa {
+  cursor: pointer;
+  padding: 1.5rem;
+  text-align: center;
+  border-radius: 0.25rem;
+  font-weight: bold;
+  user-select: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mesa:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  position: relative;
+}
+.small-card {
+  max-width: 300px;
+  margin: 1rem auto;
+  padding: 1rem;
+}

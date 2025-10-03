@@ -1,0 +1,30 @@
+<div class="row">
+  <div class="col-md-3 mb-3" *ngFor="let mesa of mesas">
+    <div
+      (mouseenter)="onHoverIn($event)"
+      (mouseleave)="onHoverOut($event)"
+      [style.background-color]="getColorEstado(mesa.estado)"
+      style="
+        border: 2px solid #007bff;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      "
+      (click)="seleccionarMesa(mesa)"
+    >
+      <h5 style="margin: 0;">Mesa {{ mesa.numero }}</h5>
+      <p style="margin: 0;">{{ mesa.estado }}</p>
+    </div>
+  </div>
+</div>
+
+<!-- Card con botones de pedido -->
+<app-card 
+  *ngIf="mesaSeleccionada" 
+  [mesaSeleccionada]="mesaSeleccionada"
+  (cerrar)="cerrarSeleccion()"
+  (pedidoCocina)="enviarCocina()"
+  (pedidoBarra)="enviarBarra()"
+></app-card>

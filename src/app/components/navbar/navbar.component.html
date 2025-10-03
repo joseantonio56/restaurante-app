@@ -1,0 +1,68 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <!-- Logo Angular con icono -->
+    <a class="navbar-brand d-flex align-items-center" href="/">
+      <i class="bi bi-angular fs-3 me-2"></i>
+      RestauranteApp
+    </a>
+
+    <!-- Botón para colapsar en móvil -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Enlaces -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item" *ngIf="usuario">
+          <a class="nav-link d-flex align-items-center" routerLink="/inicio">
+            <i class="bi bi-house-door-fill me-1"></i>
+            Crear Ventas
+          </a>
+        </li>
+
+        <li class="nav-item" *ngIf="esAdmin()">
+          <a class="nav-link d-flex align-items-center" routerLink="/usuarios">
+            <i class="bi bi-person-lines-fill"></i>
+            Usuarios
+          </a>
+        </li>
+
+        <li class="nav-item" *ngIf="esAdmin()">
+          <a class="nav-link d-flex align-items-center" routerLink="/productos">
+            <i class="bi bi-basket-fill"></i>
+            Productos
+          </a>
+        </li>
+
+        <li class="nav-item" *ngIf="usuario">
+          <a class="nav-link d-flex align-items-center" routerLink="/listar-ventas">
+           <i class="bi bi-receipt-cutoff"></i>
+            Ventas
+          </a>
+        </li>
+
+        <!-- Mostrar saludo y logout si hay usuario -->
+        <li class="nav-item d-flex align-items-center text-white" style="cursor: default;" *ngIf="saludo">
+          <i class="bi bi-person-circle fs-4 me-2"></i>
+          <span>{{ saludo }}</span>
+        </li>
+
+        <li class="nav-item" *ngIf="saludo">
+          <button class="btn btn-outline-light btn-sm ms-3" (click)="logout()" title="Cerrar sesión">
+            <i class="bi bi-box-arrow-right"></i> cerrar session
+          </button>
+        </li>
+
+        <!-- Mostrar login si NO hay usuario -->
+        <li class="nav-item" *ngIf="!saludo">
+          <a class="nav-link d-flex align-items-center" routerLink="/login">
+            <i class="bi bi-box-arrow-in-right me-1"></i>
+            Login
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
