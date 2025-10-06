@@ -20,6 +20,8 @@ import { EditarProductosComponent } from './components/editar-productos/editar-p
 import { ListUsuariosComponent } from './components/list-usuarios/list-usuarios.component';
 import { CrearUsuarioComponent } from './components/crear-usuario/crear-usuario.component';
 import { ListVentasComponent } from './components/list-ventas/list-ventas.component';
+import { BarraComponent } from './components/barra/barra.component';
+import { CocinaComponent } from './components/cocina/cocina.component';
 
 
 @NgModule({
@@ -37,6 +39,8 @@ import { ListVentasComponent } from './components/list-ventas/list-ventas.compon
     ListUsuariosComponent,
     CrearUsuarioComponent,
     ListVentasComponent,
+    BarraComponent,
+    CocinaComponent,
   ],
   imports: [
     BrowserModule,

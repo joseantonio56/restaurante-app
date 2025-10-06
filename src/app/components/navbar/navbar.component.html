@@ -28,6 +28,18 @@
             Usuarios
           </a>
         </li>
+         <li class="nav-item" *ngIf="usuario">
+          <a class="nav-link d-flex align-items-center" routerLink="/barra">
+           <i class="bi bi-cup-straw"></i> 
+            Pedido Barra
+          </a>
+        </li>
+
+         <li class="nav-item" *ngIf="usuario">
+          <a class="nav-link d-flex align-items-center" routerLink="/cocina">
+            <i class="bi bi-egg-fried"></i> Pedido Cocina
+          </a>
+        </li>
 
         <li class="nav-item" *ngIf="esAdmin()">
           <a class="nav-link d-flex align-items-center" routerLink="/productos">

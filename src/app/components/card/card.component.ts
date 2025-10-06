@@ -28,7 +28,7 @@ export class CardComponent implements OnChanges {
   subtotalCocina: number = 0;
   subtotalBarra: number = 0;
 
-  usuarioId!: number; // ID del usuario logueado
+  usuarioId!: number;
 
   constructor(
     private productosService: ProductosService,
@@ -132,62 +132,69 @@ export class CardComponent implements OnChanges {
 
   enviarPedido() {
     if (!this.mesaSeleccionada || (!this.pedidoCocina.length && !this.pedidoBarra.length)) return;
+
+    // Generar número incremental de pedido
+    let ultimoPedido = Number(localStorage.getItem('ultimo-pedido')) || 0;
+    ultimoPedido++;
+    localStorage.setItem('ultimo-pedido', ultimoPedido.toString());
+
+    const pedido = {
+      id: ultimoPedido,
+      mesa: this.mesaSeleccionada.numero,
+      usuarioId: this.usuarioId,
+      cocina: this.pedidoCocina,
+      barra: this.pedidoBarra,
+      fecha: new Date().toISOString()
+    };
+
+    localStorage.setItem(`pedido-${ultimoPedido}`, JSON.stringify(pedido));
+
+    this.toastr.info(`Pedido #${ultimoPedido} enviado`, 'Info');
     this.mesaSeleccionada.estado = 'OCUPADA';
-    this.guardarPedidos();
-    this.toastr.info('Pedido enviado a cocina/barra', 'Info');
   }
 
- cobrar() {
-  if (!this.mesaSeleccionada || (!this.pedidoCocina.length && !this.pedidoBarra.length)) return;
+  cobrar() {
+    if (!this.mesaSeleccionada || (!this.pedidoCocina.length && !this.pedidoBarra.length)) return;
 
-  // Cargar usuario desde localStorage
-  const usuario = localStorage.getItem('authUser');
-  if (!usuario) {
-    this.toastr.error('Usuario no definido', 'Error');
-    return;
-  }
-  const userObj = JSON.parse(usuario);
-  this.usuarioId = userObj.id;
-
-  // Construir los detalles de la venta
-  const detalles = [...this.pedidoCocina, ...this.pedidoBarra].map(p => ({
-    productoId: p.id,
-    cantidad: 1,
-    precioUnitario: p.precio
-  }));
-
-  // Construir la venta con los datos correctos
-  const venta = {
-    descripcion: `Pedido mesa ${this.mesaSeleccionada.numero}`,
-    numeroMesa: this.mesaSeleccionada.numero,
-    usuarioId: this.usuarioId, // ✅ el usuario correcto
-    estado: 'PAGADA',          // o 'pendiente' si quieres que inicie así
-    detalles: detalles
-  };
-
-  // Enviar la venta al backend
-  this.ventasService.registrarVenta(venta).subscribe({
-    next: () => {
-      this.toastr.success('Venta realizada correctamente', 'Éxito');
-
-      // Limpiar pedidos y liberar mesa
-      this.mesaSeleccionada.estado = 'LIBRE';
-      this.pedidoCocina = [];
-      this.pedidoBarra = [];
-      this.subtotalCocina = 0;
-      this.subtotalBarra = 0;
-      localStorage.removeItem(`pedido-cocina-mesa-${this.mesaSeleccionada.numero}`);
-      localStorage.removeItem(`pedido-barra-mesa-${this.mesaSeleccionada.numero}`);
-      this.cerrar.emit();
-
-      // Redirigir a la lista de ventas
-      this.router.navigate(['/listar-ventas']);
-    },
-    error: err => {
-      console.error(err);
-      this.toastr.error('Error al registrar la venta', 'Error');
+    const usuario = localStorage.getItem('authUser');
+    if (!usuario) {
+      this.toastr.error('Usuario no definido', 'Error');
+      return;
     }
-  });
-}
+    const userObj = JSON.parse(usuario);
+    this.usuarioId = userObj.id;
 
+    const detalles = [...this.pedidoCocina, ...this.pedidoBarra].map(p => ({
+      productoId: p.id,
+      cantidad: 1,
+      precioUnitario: p.precio
+    }));
+
+    const venta = {
+      descripcion: `Pedido mesa ${this.mesaSeleccionada.numero}`,
+      numeroMesa: this.mesaSeleccionada.numero,
+      usuarioId: this.usuarioId,
+      estado: 'PAGADA',
+      detalles: detalles
+    };
+
+    this.ventasService.registrarVenta(venta).subscribe({
+      next: () => {
+        this.toastr.success('Venta realizada correctamente', 'Éxito');
+        this.mesaSeleccionada.estado = 'LIBRE';
+        this.pedidoCocina = [];
+        this.pedidoBarra = [];
+        this.subtotalCocina = 0;
+        this.subtotalBarra = 0;
+        localStorage.removeItem(`pedido-cocina-mesa-${this.mesaSeleccionada.numero}`);
+        localStorage.removeItem(`pedido-barra-mesa-${this.mesaSeleccionada.numero}`);
+        this.cerrar.emit();
+        this.router.navigate(['/listar-ventas']);
+      },
+      error: err => {
+        console.error(err);
+        this.toastr.error('Error al registrar la venta', 'Error');
+      }
+    });
+  }
 }

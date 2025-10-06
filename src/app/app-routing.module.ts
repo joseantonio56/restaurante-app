@@ -8,6 +8,8 @@ import { EditarProductosComponent } from './components/editar-productos/editar-p
 import { ListUsuariosComponent } from './components/list-usuarios/list-usuarios.component';
 import { CrearUsuarioComponent } from './components/crear-usuario/crear-usuario.component';
 import { ListVentasComponent } from './components/list-ventas/list-ventas.component';
+import { CocinaComponent } from './components/cocina/cocina.component';
+import { BarraComponent } from './components/barra/barra.component';
 
 const routes: Routes = [
   { path: '', component: LoginComponent, pathMatch: 'full' },
@@ -18,7 +20,9 @@ const routes: Routes = [
   { path: 'usuarios', component: ListUsuariosComponent },
   { path: 'crear-usuario', component: CrearUsuarioComponent },
   { path: 'listar-ventas', component: ListVentasComponent},
-  
+  { path: 'cocina', component: CocinaComponent },
+  { path: 'barra', component: BarraComponent },
+
   { path: 'inicio', component: InicioComponent },
   { path: '**', redirectTo: '' }
 ];
